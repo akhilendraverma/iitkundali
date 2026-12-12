@@ -693,6 +693,7 @@ function computeChart(m){
     let diff = norm360(lonFuture-lonT); if(diff>180) diff-=360;
     const retro = (p!=="Sun" && p!=="Moon") ? diff<0 : false;
     planets[p] = mkPlanet(lonS, ascSignIdx, retro);
+    if(p==="Sun") planets[p].lonTrop = norm360(lonT);
   }
   const rahuT = meanNode(time);
   const rahuS = norm360(rahuT-ay);
@@ -1240,7 +1241,8 @@ function renderProfile(){
     <div><b>Ascendant (Lagna):</b> ${SIGNS[c.ascSignIdx]} ${fmtDeg(c.ascSid%30)}</div>
     <div><b>Moon Sign (Rashi):</b> ${SIGNS[c.planets.Moon.signIdx]}</div>
     <div><b>Nakshatra:</b> ${c.moonNakshatra} (pada ${c.moonPada}), lord ${NAK_LORD_CYCLE[c.moonNakIdx%9]}</div>
-    <div><b>Sun Sign:</b> ${SIGNS[c.planets.Sun.signIdx]}</div>`;
+    <div><b>Sun Sign (Vedic, sidereal):</b> ${SIGNS[c.planets.Sun.signIdx]}</div>
+    ${c.planets.Sun.lonTrop!=null && Math.floor(c.planets.Sun.lonTrop/30)!==c.planets.Sun.signIdx ? `<div style="font-size:.9em;opacity:.8"><b>Western (tropical) Sun sign:</b> ${SIGNS[Math.floor(c.planets.Sun.lonTrop/30)]}. Vedic astrology uses the sidereal zodiac, which is about 24° behind the Western one, so the two often differ. For example, a birthday in early May is Aries in Vedic but Taurus in Western astrology.</div>` : ""}`;
 
   let rows = `<tr><th></th><th>Graha</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>House</th><th>Owns</th></tr>`;
   PLANETS_ORDER.forEach(p=>{
